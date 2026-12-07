@@ -1,0 +1,409 @@
+% !TeX program = xelatex
+% UTF-8. Compiler deux fois avec XeLaTeX. Les références sont intégrées.
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=23mm,bottom=23mm,left=23mm,right=23mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{ink}{HTML}{132F4A}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{stone}{HTML}{486071}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+pdftitle={Déficit de périmètre des enveloppes entières planes — RS02-H3 v0.2},
+pdfauthor={Patrick Royer — Dynagénèse},pdfsubject={Preuve candidate pour relecture mathématique}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries DYNAGÉNÈSE\quad / \quad RS02-H3}
+\fancyhead[R]{\sffamily\small\color{stone}Géométrie des nombres \quad • \quad v0.2}
+\fancyfoot[L]{\sffamily\small\color{stone}Preuve candidate \quad / \quad 7 décembre 2026}
+\fancyfoot[R]{\sffamily\small\thepage\quad/\quad\pageref*{fin}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\linespread{1.09}\raggedright\raggedbottom
+\newcommand{\sect}[2]{\clearpage\pdfbookmark[1]{#1. #2}{s#1}%
+{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont #1.\enspace #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathbb E}\newcommand{\one}{\mathbf 1}
+\newcommand{\lin}{\mathrm{lin}}\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\cv}{C_{\mathrm{void}}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\SO}{\mathrm{SO}}\newcommand{\SL}{\mathrm{SL}}\newcommand{\ASL}{\mathrm{ASL}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\eps}{\varepsilon}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\pa}{\mathcal P}\newcommand{\cc}{\mathbb S^1}
+\newcommand{\finp}{\hfill$\square$}
+\begin{document}
+\pdfbookmark[0]{Déficit de périmètre des enveloppes entières planes}{intro}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont
+Déficit de périmètre des enveloppes\\entières planes\par}
+{\sffamily\large\color{teal}Premier terme uniforme en rotation et en translation\par}
+\vspace{4pt}
+\textbf{Patrick Royer} \quad Chercheur indépendant, Dynagénèse\\
+{\small Version de travail pour relecture spécialisée, rédigée avec assistance d’IA.}
+
+\sub{Résumé}
+La formule de Cauchy exprime le déficit comme une intégrale sur les normales d’un seul corps. Dans le repère du point de contact, le réseau renormalisé acquiert une loi limite affine. Une estimation par le réseau dual contrôle les grandes profondeurs, y compris lorsque la position du réseau varie avec la taille. Nous proposons d’en déduire le premier terme du déficit, puis d’en identifier le coefficient à l’aide des arêtes d’une chaîne parabolique.
+
+\sub{Théorème A · Énoncé soumis à relecture}
+Soit $K\subset\R^2$ un convexe compact d’intérieur non vide, fixé, de bord $C^2$ à courbure $\kappa$ strictement positive. Pour $R>0$, $U\in\SO(2)$ et $\xi\in\T^2=\R^2/\Z^2$, posons
+\[
+ L=U(\Z^2+\xi),\qquad Q_R=\operatorname{conv}(RK\cap L),\qquad
+ \Delta_R(U,\xi)=P(RK)-P(Q_R),
+\]
+où $P$ désigne le périmètre. Alors, pour $R$ tendant vers l’infini dans les réels positifs,
+\[
+ \boxed{\ \lim_{R\to\infty}\sup_{U,\xi}
+ \left|R^{1/3}\Delta_R(U,\xi)-\cv I_{4/3}(K)\right|=0,\qquad
+ I_{4/3}(K)=\int_{\partial K}\kappa^{4/3}\dd s.\ }\tag{1}
+\]
+La constante universelle pour ce modèle est définie par la probabilité de Haar $m$ sur les réseaux affines unimodulaires du plan,
+\[
+ A_z=\{(X,Y):X^2/2\le Y\le z\},\quad
+ v(z)=m\{\Lambda:\Lambda\cap A_z=\varnothing\},\quad
+ 0<\cv=\int_0^\infty v(z)\dd z<\infty. \tag{2}
+\]
+Pour chaque $R$, le même réseau sert à toutes les normales. Les couples $(U,\xi)$ peuvent dépendre arbitrairement de $R$. L’uniformité porte sur ces couples pour un seul $K$.
+
+\sub{Organisation de la preuve}
+Les §§1–7 démontrent (1) à partir de (2). Les §§8–12 établissent la formule par rangées et le raccord à la somme parabolique. La condition $4\mid R$ concerne la période choisie dans ce second argument. Le §13 réunit les références. La validation humaine indépendante et l’antériorité du résultat déterministe restent à établir.
+
+\sect{1}{Le déficit comme intégrale de calottes vides}
+Pour $\phi\in\R/(2\pi\Z)$, notons $n_\phi=(\cos\phi,\sin\phi)$, $\tau_\phi=(-\sin\phi,\cos\phi)$ et $p_\phi$ le point du bord de $K$ de normale extérieure $n_\phi$. La stricte positivité de la courbure donne une paramétrisation par la normale et
+\[
+ p'_\phi=\rho_\phi\tau_\phi,\qquad \rho_\phi=1/\kappa_\phi,\qquad
+ 0<\kappa_-\le\kappa_\phi\le\kappa_+,\qquad r=\min_\phi\rho_\phi.
+\]
+Les angles sont intégrés en radians. La notation $|E|$ désigne la longueur angulaire d’un ensemble de directions ou l’aire d’un ensemble plan selon le contexte.
+
+\sub{Un disque intérieur pour chaque normale}
+Pour un convexe $B$, écrivons $h_B(n)=\max_{x\in B}n\cdot x$. Soit $H(\phi)=h_K(n_\phi)$. La dérivation de $p_\phi\cdot n_\phi$ donne $H'=p_\phi\cdot\tau_\phi$, puis $H+H''=\rho_\phi$. Fixons $\phi_0$ et $b=p_{\phi_0}-rn_{\phi_0}$. Pour $|t|\le\pi$,
+\[
+ H(\phi_0+t)-b\cdot n_{\phi_0+t}-r
+ =\int_0^t(\rho_{\phi_0+v}-r)\sin(t-v)\dd v\ \ge0.
+\]
+En effet, les deux membres résolvent la même équation $f''+f=\rho_{\phi_0+t}-r$ avec données initiales nulles. Pour $t<0$, le sinus et l’orientation de l’intégrale changent tous deux de signe. La comparaison des supports donne $\overline B(b,r)\subset K$.
+
+Supposons désormais $rR\ge\sqrt2$. Le disque dilaté contient les quatre sommets de toute cellule carrée du réseau contenant son centre. Ainsi $Q_R$ a un intérieur non vide, uniformément en $U,\xi$.
+
+\sub{Le poids de courbure}
+Posons $g_R(\phi)=h_{RK}(n_\phi)-h_{Q_R}(n_\phi)$, $w_\phi=\kappa_\phi^{1/3}$, $q_\phi=w_\phi R^{-1/3}$ et $Z_R(\phi)=g_R(\phi)/q_\phi$. On omet parfois $U,\xi$ dans les notations. La formule de Cauchy intègre la largeur sur $[0,\pi]$, donc le support sur $[0,2\pi]$. Par intégration en couches,
+\[
+ \begin{aligned}
+ R^{1/3}\Delta_R(U,\xi)&=\int_0^{2\pi} w_\phi Z_R(\phi)\dd\phi
+ =\int_0^\infty F_R^{U,\xi}(z)\dd z,\\
+ F_R^{U,\xi}(z)&=\int_0^{2\pi} w_\phi\,\one_{\{Z_R(\phi)>z\}}\dd\phi .
+ \end{aligned}\tag{3}
+\]
+Le maximum d’une forme linéaire sur $Q_R$ est atteint sur $RK\cap L$. Ainsi $Z_R>z$ équivaut à l’absence de point de $L$ dans la calotte fermée de profondeur $q_\phi z$. Un contact compte comme point présent. Enfin $d\phi=\kappa\,ds$ donne $\int_0^{2\pi}w_\phi\dd\phi=I_{4/3}(K)$.
+
+\sect{2}{Repère au contact et projection linéaire}
+\sub{La géométrie à profondeur bornée}
+La matrice $O_\phi$ a pour lignes $\tau_\phi^t$ et $-n_\phi^t$. Elle est de déterminant un. En convention colonne, définissons
+\[
+ B_{R,\phi}(x)=\diag(q_\phi,q_\phi^{-1})O_\phi(x-Rp_\phi),\quad
+ \Lambda_R(\phi)=B_{R,\phi}(L),\quad
+ A_{R,\phi,z}=B_{R,\phi}(RK)\cap\{Y\le z\}.
+\]
+La coordonnée $Y$ est la profondeur renormalisée vers l’intérieur. À l’échelle de $K$, au voisinage du point de contact, la hauteur du graphe vaut
+$\kappa_\phi s^2/2+s^2 e_\phi(s)$, avec $\sup_\phi|e_\phi(s)|\to0$ quand $s\to0$. Cela résulte du développement de Taylor avec reste intégral dans une famille compacte de cartes $C^2$, obtenues en tournant la tangente. La stricte convexité et la compacité donnent, hors de ces voisinages, une profondeur uniformément positive.
+
+Après dilatation et changement de repère, $s=X/(Rq_\phi)$ et la hauteur devient
+\[
+ \frac{X^2}{2}+\frac{X^2}{\kappa_\phi}\, e_\phi\!\left(\frac{X}{Rq_\phi}\right). \tag{4}
+\]
+Pour $0\le z\le M$ fixé, le minorant local $\kappa_-s^2/4$ enferme toutes les calottes dans un rectangle fixe, dès que $R$ est assez grand. Dans ce rectangle, le corps est localement du côté supérieur du graphe. L’erreur dans (4) y tend uniformément vers zéro.
+
+\sub{Les espaces de réseaux et la mesure angulaire}
+Posons $X_{\lin}=\SL_2(\R)/\SL_2(\Z)$ et $X_{\aff}=\ASL_2(\R)/\ASL_2(\Z)$, avec $\ASL_2(\R)=\SL_2(\R)\ltimes\R^2$. On munit ces espaces de la topologie quotient. Ce sont des espaces localement compacts, métrisables et séparables. Leurs probabilités de Haar sont $m_{\lin}$ et $m$. La projection $\pi$ oublie la translation. Sur $\pi^{-1}(\ell)=\R^2/\ell$, la mesure conditionnelle de $m$ est la translation uniforme de masse un.
+
+Prenons une suite quelconque $R_j\to\infty$, $U_j=r_{\alpha_j}$, $\xi_j\in\T^2$, où $r_\alpha$ est la rotation d’angle $\alpha$. Par extraction, $\alpha_j\to\alpha_*$ sur le cercle. On cherche la limite de la loi $\nu_j$ de $(\phi,\Lambda_{R_j}(\phi))$ sous $d\phi/(2\pi)$, avec le réseau $L_j=U_j(\Z^2+\xi_j)$.
+
+\lead{Proposition 1.} Cette loi converge vers $d\phi/(2\pi)\otimes m$. Sa projection linéaire sera obtenue au §3, son invariance affine au §4 et son identification au §5. Cette loi jointe conserve l’angle dont dépend le poids de (3).
+\sect{3}{Équidistribution de la projection marquée}
+\sub{Entrée extérieure et convention du quotient}
+Pour appliquer Marklof–Strömbergsson [MS, cor. 5.9], transposons les bases. Un réseau colonne $g\Z^2$ devient $\Z^2g^t$ et le quotient s’écrit $\Gamma\backslash\SL_2(\R)$, $\Gamma=\SL_2(\Z)$. En dimension deux, au niveau un, posons $\Phi_t=\diag(e^{-t},e^t)$.
+
+Voici la spécialisation utilisée. Soient $D$ un ouvert de $\R$, $\lambda$ une probabilité sur $D$ à densité, et $E_1:D\to\SO(2)$ lisse telle que la dérivée de $x\mapsto e_1E_1(x)^{-1}$ soit non nulle presque partout, $e_1=(1,0)$. Pour des tests continus uniformément bornés $f_t$ sur $D\times X_{\lin}$ convergeant vers $f$ uniformément sur les compacts, le corollaire donne, avec matrice initiale $I$,
+\[
+ \int_D f_t(x,\Gamma E_1(x)\Phi_t)\dd\lambda(x)
+ \ \longrightarrow\ \int_D\int_{X_{\lin}} f(x,g)\dd m_{\lin}(g)\dd\lambda(x). \tag{5}
+\]
+Le renvoi de ce corollaire au corollaire 5.4 sert à spécifier $E_1$. L’hypothèse d’irrationalité figurant dans l’énoncé affine 5.4 n’intervient pas dans (5).
+
+\sub{Le réseau peut tourner avec la suite}
+Pour $t_j=\tfrac13\log R_j$ et $d_\phi=\diag(\kappa_\phi^{1/3},\kappa_\phi^{-1/3})$, la base linéaire transposée est $U_j^tO_\phi^t\Phi_{t_j}d_\phi$. Comme $O_\phi^t=r_{\phi+\pi/2}$, le changement $x=\phi-\alpha_j$ permet de garder la matrice initiale fixe. Prenons $D=(0,2\pi)$, $\dd\lambda=dx/(2\pi)$ et, pour $F$ continu borné sur le cercle fois $X_{\lin}$,
+\[
+ E_1(x)=r_{x+\pi/2},\qquad f_j(x,g)=F(x+\alpha_j,g\,d_{x+\alpha_j}).
+\]
+Le point omis est de mesure nulle. Le vecteur $e_1E_1(x)^{-1}=(-\sin x,\cos x)$ est de vitesse un. Les tests ont pour majorant $\|F\|_\infty$ et convergent uniformément sur les compacts, par continuité conjointe et compacité du cercle. Après extraction de temps strictement croissants, prolonger $f_j$ par constance sur $[t_j,t_{j+1})$ permet d’appliquer (5).
+
+Le membre de gauche de (5) au temps $t_j$ est exactement l’intégrale de $F$ contre la loi jointe projetée. Dans la limite, l’invariance à droite de Haar élimine le facteur $d_{x+\alpha_*}$, puis la rotation du cercle élimine $\alpha_*$. Ainsi
+\[
+ (\mathrm{id},\pi)_*\nu_j\ \Longrightarrow\ \frac{d\phi}{2\pi}\otimes m_{\lin}. \tag{6}
+\]
+Le réseau de départ est déterministe. L’angle intégré dans (5) provient de la formule de Cauchy et la translation n’a joué aucun rôle dans la projection linéaire.
+
+La projection est un fibré localement trivial de fibre torique compacte. Elle est propre, comme on le voit en recouvrant un compact de la base par un nombre fini de voisinages à fermeture compacte dans des cartes trivialisantes. La tension des lois projetées entraîne donc celle des $\nu_j$.
+
+\sect{4}{Le flot affine issu du changement de normale}
+\sub{Calcul exact et régularité requise}
+Pour $s$ fixé, prenons $\delta=sR^{-2/3}$, $q=q_\phi$, $q'=q_{\phi+\delta}$. La transformation $P_{R,\phi,s}=B_{R,\phi+\delta}B_{R,\phi}^{-1}$ envoie $\Lambda_R(\phi)$ sur $\Lambda_R(\phi+\delta)$ pour chaque réseau initial. Sa partie linéaire et sa translation sont
+\[
+ \mat{(q'/q)\cos\delta}{q'q\sin\delta}{-\sin\delta/(q'q)}{(q/q')\cos\delta},
+ \qquad
+ \begin{pmatrix}
+ -Rq'\int_0^\delta \rho_{\phi+v}\cos(\delta-v)\dd v\\[2pt]
+ (R/q')\int_0^\delta \rho_{\phi+v}\sin(\delta-v)\dd v
+ \end{pmatrix}. \tag{7}
+\]
+En effet $O_{\phi+\delta}O_\phi^t=r_{-\delta}$ et $p_{\phi+\delta}-p_\phi=\int_0^\delta\rho_{\phi+v}\tau_{\phi+v}\dd v$. La projection sur la nouvelle normale intérieure explique le signe positif de la seconde composante dans (7).
+
+Soit $\omega_\kappa$ le module de continuité de la courbure en angle. La fonction $\rho$ et les puissances de $\kappa$ figurant dans (7) ont des modules majorés par $C_K\omega_\kappa$. En posant $u=s\kappa_\phi^{-2/3}$, définissons
+\[
+ K_u(X,Y)=(X-u,Y-uX+u^2/2),\qquad K_uK_v=K_{u+v}.
+\]
+Pour $|s|\le S$, en norme sur les matrices homogènes affines,
+\[
+ \sup_\phi\|P_{R,\phi,s}-K_u\|
+ \le C_{K,S}\big[\omega_\kappa(SR^{-2/3})+R^{-4/3}\big]. \tag{8}
+\]
+Pour le vérifier, remplacer $\rho_{\phi+v}$ par $\rho_\phi$ dans les intégrales. Les erreurs avant multiplication sont respectivement $O_K(|\delta|\omega_\kappa(|\delta|))$ et $O_K(\delta^2\omega_\kappa(|\delta|))$. Les intégrales restantes sont $\rho_\phi\sin\delta$ et $\rho_\phi(1-\cos\delta)$. Les termes principaux de translation sont donc $-u$ et $u^2/2$. Dans la matrice, le terme inférieur gauche tend vers $-u$, le terme supérieur droit est $O_{K,S}(R^{-4/3})$. Les erreurs trigonométriques restantes sont du même ordre après changement d’échelle. La continuité uniforme de $\kappa$ suffit.
+
+\sub{De l’identité exacte à l’invariance}
+L’application $T_s(\phi,\Lambda)=(\phi,K_{s\kappa_\phi^{-2/3}}\Lambda)$ est un homéomorphisme d’inverse $T_{-s}$. Soit $\nu$ une limite extraite des $\nu_j$. Le changement de variable $\phi\mapsto\phi+\delta$ préserve $d\phi$. Pour tout test continu à support compact, l’identité de départ et (8) permettent de remplacer $(\phi+\delta,P_{R,\phi,s}\Lambda)$ par $T_s(\phi,\Lambda)$ à erreur intégrée tendant vers zéro. En effet la tension réduit aux compacts, sur lesquels l’action est uniformément continue pour les paramètres considérés. D’où $(T_s)_*\nu=\nu$.
+
+\lead{Rôle du contact mobile.} Si le déplacement horizontal $-u$ était supprimé avec la translation verticale, la section des réseaux de translation nulle resterait invariante sous le cisaillement. Elle porterait une loi de projection Haar distincte de Haar affine. Le §5 utilise précisément la première coordonnée du générateur pour écarter cette possibilité.
+
+\sect{5}{Rigidité des lois affines conditionnelles}
+Désintégrons $\nu=d\phi/(2\pi)\,\mu_\phi$. Par (6) et unicité de la désintégration, $\pi_*\mu_\phi=m_{\lin}$ presque partout. Pour chaque $s\in\mathbb Q$, l’invariance du §4 donne $(K_{s\kappa_\phi^{-2/3}})_*\mu_\phi=\mu_\phi$ presque partout. L’intersection dénombrable de ces ensembles reste de mesure pleine. À un tel angle, les temps d’invariance forment un sous-groupe fermé contenant $\kappa_\phi^{-2/3}\mathbb Q$, dense. La loi conditionnelle est donc invariante sous tout le flot. Il s’agit de la désintégration de la limite jointe, sans limite ponctuelle présupposée en $\phi$.
+
+\sub{Lemme 1 · Une seule loi affine est possible}
+Toute probabilité $\mu$ sur $X_{\aff}$ invariante sous $(K_u)$ et de projection $m_{\lin}$ est égale à $m$.
+
+\textbf{Ergodicité de la projection.} En convention ligne, la transposée du cisaillement $h_u=\mat{1}{0}{-u}{1}$ agit à droite par le sous-groupe unipotent supérieur. Le théorème 4 de [E] donne l’ergodicité de Haar. Rappelons l’argument. Dans la représentation unitaire sur $L^2$, soit $f$ fixé par $n(t)=I+tE_{12}$ et posons $\bar n(t)=I+tE_{21}$. Pour $a>0$,
+\[
+ n((a-1)/t)\,\bar n(t)\,n((a^{-1}-1)/t)
+ =\mat{a}{0}{t}{a^{-1}}\longrightarrow\diag(a,a^{-1}).
+\]
+Le coefficient matriciel en $(f,f)$ du produit tend vers $\|f\|^2$ par invariance et continuité forte. Donc toute la diagonale positive fixe $f$. Elle contracte $\bar n(v)$ par conjugaison quand $a\to\infty$. L’unitarité impose alors l’invariance de $f$ sous $\bar n(v)$. Les deux sous-groupes engendrent $\SL_2(\R)$, dont les invariants sur le quotient transitif sont constants presque partout.
+
+\textbf{Classification.} Décomposons $\mu$ en composantes $K_u$-ergodiques. Leurs projections sont $h_u$-invariantes et ont pour barycentre la probabilité ergodique $m_{\lin}$. Par extrémalité, presque toutes valent $m_{\lin}$. Fixons une telle composante $\sigma$. Son groupe d’invariance $L_\sigma$ est fermé par continuité de l’action. La composante est ergodique aussi sous le groupe engendré par les sous-groupes unipotents de son stabilisateur, puisqu’il contient le flot dès que celui-ci est unipotent. Le générateur homogène de $K_u$ est $\left(\begin{smallmatrix}N&v\\0&0\end{smallmatrix}\right)$, avec $N=-E_{21}$ et $v=(-1,0)^t$. Son cube est nul. Le flot est Ad-unipotent. Par Ratner [R], le support de $\sigma$ est une orbite fermée de $L_\sigma$.
+
+\textbf{Exclusion d’un sous-groupe propre.} La projection de son algèbre de Lie est $\mathfrak{sl}_2$. Sinon, l’image de l’orbite serait Haar-nulle par rang constant et recouvrement dénombrable de cartes, même si elle était dense. Le noyau, invariant sous la représentation standard, vaut $0$ ou $\R^2$. Dans le premier cas, le relèvement de $D=\diag(1,-1)$ est unique, disons $(D,b)$. Comme $[D,N]=-2N$, l’unicité impose $Dv-Nb=-2v$. La première coordonnée donnerait $-1=2$. L’algèbre est donc toute $\mathfrak{asl}_2$. Par connexité, $L_\sigma=\ASL_2(\R)$ et $\sigma=m$. Cela démontre le lemme et la proposition 1.\finp
+
+\sect{6}{Calottes mobiles et rectangle vide}
+\sub{Passage aux indicatrices}
+Pour toute partie borélienne bornée $B$ du plan, la moyenne sur le tore d’un réseau linéaire de covolume un donne, par pavage,
+\[
+ \int_{X_{\aff}}\#(\Lambda\cap B)\dd m(\Lambda)=|B|.
+\]
+Si $B$ est compact de frontière d’aire nulle, presque aucun réseau affine ne touche son bord. L’indicatrice de vacuité est continue hors de cet événement. En effet, dans une carte locale de bases et de translations, la borne uniforme sur les inverses ne laisse qu’un nombre fini d’indices candidats près de $B$.
+
+Fixons $z\ge0$. Pour $0<\eps<1$, définissons
+\[
+ A_z^-=\{X^2/2+\eps\le Y\le z\},\qquad
+ A_z^+=\{X^2/2-\eps\le Y\le z\}.
+\]
+Les deux ensembles sont compacts, éventuellement vides, de frontières nulles. Par (4), $A_z^-\subset A_{R,\phi,z}\subset A_z^+$ uniformément en $\phi$ pour $R$ assez grand. Les indicatrices de vacuité s’ordonnent en sens inverse. Le théorème de Portmanteau appliqué aux tests pondérés par $w_\phi$ et la proposition 1 encadrent donc les limites de (3). L’écart des deux probabilités est majoré par $|A_z^+\setminus A_z^-|\to0$. Ainsi
+\[
+ F_R^{U,\xi}(z)\longrightarrow I_{4/3}(K)\,v(z) \qquad(z\ \text{fixé}). \tag{9}
+\]
+La convergence est uniforme en $U,\xi$ à $z$ fixé. Un échec donnerait une suite gardant un écart positif, dont une sous-suite à rotations convergentes contredirait l’argument précédent.
+
+\sub{Lemme 2 · Un témoin dans le réseau dual}
+Soit $\ell+t$ un réseau affine plan de rang deux. Si un rectangle fermé de demi-côtés $W,H>0$ dans des axes orthonormés est vide, il existe $k\in\ell^*\setminus\{0\}$ avec
+\[
+ W|k_1|\le1,\qquad H|k_2|\le1,\qquad
+ \ell^*=\{k:k\cdot x\in\Z\ \text{pour tout }x\in\ell\}. \tag{10}
+\]
+\textbf{Preuve.} Recentrer puis appliquer $S=\diag(1/W,1/H)$. Le carré vide contient le disque unité. Le rayon de recouvrement de $S\ell$ vaut donc au moins un. Compléter un plus court vecteur, nécessairement primitif, de longueur $l$ en une base. Réduire la projection du second vecteur sur le premier à $[-l/2,l/2]$. L’espacement $d$ des rangées vérifie alors $d\ge\sqrt3\,l/2$. Le choix de la rangée la plus proche puis du point le plus proche sur celle-ci borne le rayon par $\sqrt{d^2+l^2}/2\le d$. Ainsi $d\ge1$. Le vecteur normal aux rangées de norme $1/d$ appartient à $(S\ell)^*=S^{-t}\ell^*$. Le retour par $S^t$ donne (10).\finp
+
+\sect{7}{Queue angulaire et preuve du théorème A}
+\sub{Un majorant uniforme à toutes les profondeurs}
+Pour $rR\ge\sqrt2$ et $0<h=q_\phi z\le\sqrt2$, la tranche du disque tangent comprise entre les profondeurs $h/2$ et $3h/4$ contient un rectangle de demi-côtés
+\[
+ W=\sqrt{rRh-h^2/4}\ \ge\sqrt{rRh/2},\qquad H=h/8 .
+\]
+En effet, la demi-largeur du disque augmente jusqu’à la profondeur $rR$. Si $h\ge\sqrt2$, la calotte contient le disque de rayon $\sqrt2/2$ tangent au même point. Ce rayon est celui de recouvrement du réseau carré de maille un, contacts inclus. Donc $E_R(z)=\{\phi:Z_R(\phi)>z\}$ est vide dès que $z\ge\sqrt2\,\kappa_-^{-1/3}R^{1/3}$.
+
+Pour $z\ge1$ et $\phi\in E_R(z)$, le lemme 2 fournit $k\in U\Z^2\setminus\{0\}$, puisque le dual du réseau linéaire est lui-même. Avec $C=\max\{(2/(r\kappa_-^{1/3}))^{1/2},8\kappa_-^{-1/3}\}$,
+\[
+ |k\cdot\tau_\phi|\le A=C R^{-1/3} z^{-1/2},\qquad
+ |k\cdot n_\phi|\le B=C R^{1/3} z^{-1}.
+\]
+Dans le domaine non vide, $A/B=R^{-2/3}\sqrt z=O_K(R^{-1/2})$. Pour $R$ assez grand, $|k|\le2B$. Si $2B<1$ la somme est vide. Sinon, pour un $k$ donné, la première contrainte occupe au plus $4\arcsin(\min(1,A/|k|))\le2\pi A/|k|$ radians. La couronne $j\le|k|<j+1$, $j\ge1$, contient au plus $24j$ vecteurs, en comparant les disques disjoints de rayon $1/2$ à la couronne élargie. D’où
+\[
+ |E_R(z)|\le 2\pi A\sum_{0<|k|\le2B}|k|^{-1}
+ \le48\pi A\lfloor2B\rfloor\le96\pi C^2 z^{-3/2}. \tag{11}
+\]
+\sub{Passage à la limite et reste}
+Pour $z<1$ utiliser $|E_R(z)|\le2\pi$. Par (9), la limite hérite de la même domination pondérée. Cela prouve la finitude de (2). Sa positivité suit de $v(z)\ge1-|A_z|$ avec $|A_z|=4\sqrt2\,z^{3/2}/3$. Posons $I=I_{4/3}(K)$ et
+\[
+ \epsilon_R(M)=\sup_{\substack{U,\xi\\0\le z\le M}}
+ |F_R^{U,\xi}(z)-I v(z)|.
+\]
+Comme $|v(z')-v(z)|\le\big||A_{z'}|-|A_z|\big|$, la continuité de $v$, la monotonie en $z$ et (9) sur un maillage fini donnent $\epsilon_R(M)\to0$ pour $M$ fixé. En intégrant (11) pour chacune des deux queues, on obtient, pour $M\ge1$,
+\[
+ \sup_{U,\xi}|R^{1/3}\Delta_R-I\cv|
+ \le M\epsilon_R(M)+384\pi C^2\kappa_+^{1/3} M^{-1/2}. \tag{12}
+\]
+Faire tendre $R$ puis $M$ vers l’infini prouve (1). La dépendance en $K$ inclut les bornes de courbure et le module de continuité. La convergence utilisée en (9) reste qualitative.\finp
+
+\sect{8}{La parabole sur une période complète}
+Le calcul de la constante et la comparaison à RS02 utilisent la région $\pa=\{(x,y):y\ge x^2/2\}$. Le flot $K_u$ du §4 préserve $y-x^2/2$. Pour un réseau affine $\Lambda$, posons
+\[
+ D_\Lambda(t)=\min_{(x,y)\in\Lambda\cap\pa}(y-tx+t^2/2).
+\]
+La région contient des disques arbitrairement grands, donc des points de $\Lambda$. Le coût est au moins $(x-t)^2/2$. Sur tout intervalle compact de pentes, un point admissible fixe borne le minimum, puis $|x|$ et $|y|$ pour chaque minimiseur. Le minimum se réduit localement à une famille finie et définit une fonction continue. On a
+\[
+ D_{K_u\Lambda}(t)=D_\Lambda(t+u),\qquad
+ D_\Lambda(t)>z\ \Longleftrightarrow\ K_t\Lambda\cap A_z=\varnothing. \tag{13}
+\]
+
+\sub{Proposition 2 · Moyenne temporelle déterministe}
+Soient $R\in4\mathbb N_{>0}$, $\gamma=(2/R)^{1/3}$, $D_\gamma=\diag(\gamma,\gamma^{-1})$, $\Lambda_0=D_\gamma\Z^2$ et $T=\gamma^{-2}$. Alors
+\[
+ K_T\Lambda_0=\Lambda_0,\qquad \frac1T\int_0^T D_{\Lambda_0}(t)\dd t\longrightarrow\cv.
+ \tag{14}
+\]
+En effet $D_\gamma^{-1}h_TD_\gamma=h_1$ et $D_\gamma^{-1}(-T,T^2/2)^t=(-R/2,R/4)^t\in\Z^2$. Les mesures de temps sur une période sont donc invariantes sous $K$. Pour $0\le\theta<1$, la base linéaire transposée s’écrit
+\[
+ (h_{T\theta}D_\gamma)^t=\mat{1}{-\theta}{0}{1}\diag(\gamma,\gamma^{-1}).
+\]
+Le théorème 5.8 de [MS], formule (5.37), avec $x=-\theta$ uniforme dans $[-1,0]$, $t=\log(1/\gamma)$, $M=I$ et niveau un, donne directement la convergence de la projection temporelle vers $m_{\lin}$. Par propreté puis par le lemme 1, toute limite affine est $m$.
+
+\sub{La queue sur une période}
+Pour $z\ge1$, $A_z$ contient le rectangle $|X|\le\sqrt z$, $z/2\le Y\le z$. Le dual linéaire à $T\theta$ a pour vecteurs $((k+m\theta)/\gamma,\gamma m)$, avec $(k,m)\in\Z^2$. Par (10), une calotte vide impose
+\[
+ 0<|m|\le4/(\gamma z),\qquad \|m\theta\|_{\R/\Z}\le\gamma/\sqrt z .
+\]
+En effet $m=0$ imposerait $k=0$ puisque $\gamma<1$. Chaque multiplication par $m\ne0$ préserve la mesure uniforme du cercle. L’union des événements a mesure au plus $16z^{-3/2}$. Les frontières des $A_z$ sont $m$-nulles au sens du §6. L’intégration en couches et la convergence dominée prouvent (14).\finp
+
+\sect{9}{Une identité pour les arêtes maximales}
+\sub{La chaîne inférieure et ses intervalles}
+La frontière inférieure de l’enveloppe de $\Lambda\cap\pa$ est un graphe convexe polygonal sur toute la droite. Pour le justifier, le rayon de recouvrement fournit des points admissibles à abscisses arbitrairement grandes des deux signes. Sur un compact $J$, choisissons deux de ces points qui encadrent strictement $J$. Leur segment borne le graphe par le haut sur un voisinage de $J$, et la parabole le borne par le bas. Les pentes d’appui sur $J$ sont donc bornées par les pentes sécantes vers les deux points encadrants.
+
+On peut d’abord prendre l’enveloppe fermée. Pour les pentes ainsi bornées, le §8 ne laisse qu’un ensemble fini de candidats, même si on augmente le minimum d’une unité. Plus précisément, les coûts minorés par $(x-t)^2/2$ tendent uniformément vers l’infini lorsque $|x|\to\infty$. Sur une abscisse bornée, il en va de même quand $y\to\infty$. La fonction d’appui inférieure, localement minimum de formes affines en $t$ après retrait de $t^2/2$, est donc celle d’un polygone fini sur tout intervalle borné de pentes. Ses faces exposées sont les segments entre minimiseurs extrêmes, qui appartiennent à l’enveloppe initiale. Ceci justifie le graphe et sa finitude locale.
+
+\sub{Intégrer sur une arête}
+Pour une arête maximale $e$ de pente $t_e$ et d’abscisses $X_L<X_R$, appliquer $K_{t_e}$. Les points de sa rangée ont une progression horizontale de pas primitif $a_e>0$. Ceux qui sont dans $\pa$ ont les extrêmes $x_i=X_i-t_e$ dans la fenêtre $[-\sqrt{2d},\sqrt{2d}]$, où $d=D_\Lambda(t_e)$.
+
+La rangée est la plus basse occupée après transport, car tout point admissible plus bas contredirait la minimalité du coût à la pente $t_e$. La transformation affine $K_{t_e}$ préserve le domaine et transforme les différences de points par sa partie linéaire.
+
+Si $x_L>0$, le prédécesseur $x_L-a_e$ appartient encore à la fenêtre puisque $x_L+a_e\le x_R$. Cela contredit l’extrémalité. Le raisonnement symétrique donne $x_L\le0\le x_R$, donc $X_L\le t_e\le X_R$. La pente de l’arête précédente est au plus $X_L$ et celle de la suivante au moins $X_R$. Le sommet gauche minimise sur $[X_L,t_e]$ et le droit sur $[t_e,X_R]$. Avec $u=t-t_e$,
+\[
+ \begin{aligned}
+ \int_{X_L}^{X_R}D_\Lambda(t)\dd t
+ &=\int_{x_L}^0(d-ux_L+u^2/2)\dd u
+   +\int_0^{x_R}(d-ux_R+u^2/2)\dd u\\
+ &=d(x_R-x_L)-\frac{x_R^3-x_L^3}{3}=:c_e\ge0 .
+ \end{aligned}\tag{15}
+\]
+Pour $\Lambda_0$, $K_T$ décale simultanément les pentes et les abscisses de $-T$. Les intervalles $[X_L,X_R)$ pavent la droite et sont permutés par ce décalage. Retenir $0\le t_e<T$ sélectionne un représentant par orbite. Découper ces intervalles aux multiples de $T$ et les replier sur $[0,T)$ donne, par périodicité de $D_{\Lambda_0}$,
+\[
+ \frac1T\sum_{0\le t_e<T}c_e=\frac1T\int_0^T D_{\Lambda_0}(t)\dd t\ \longrightarrow\ \cv. \tag{16}
+\]
+
+\sect{10}{Le coefficient par les rangées primitives}
+\sub{Transport stationnaire sous Haar}
+Sous $m$, le processus $D_\Lambda$ est stationnaire par (13) et $\E_m D_\Lambda(0)=\cv$. À chaque arête, attribuons la masse de (15) à sa pente. Pour deux boréliens $B,C\subset\R$, posons
+\[
+ M_\Lambda(B,C)=\sum_e\one_{\{t_e\in C\}}
+ \int_{B\cap[X_L(e),X_R(e))}D_\Lambda(t)\dd t .
+\]
+Ces objets sont mesurables par énumération des points dans une base locale et comparaison de leurs coûts. Avec $I_j=[j,j+1)$, la covariance simultanée des deux coordonnées sous $K_u$, l’invariance de $m$ et Tonelli donnent
+\[
+ \cv=\sum_{j\in\Z}\E_m M_\Lambda(I_0,I_j)
+ =\sum_{j\in\Z}\E_m M_\Lambda(I_{-j},I_0)
+ =\E_m\sum_{t_e\in I_0}c_e . \tag{17}
+\]
+La positivité permet ces égalités avant toute estimation indépendante sur les rangées.
+
+\sub{Dépliage d’un vecteur marqué}
+Marquons un vecteur primitif $(a,b)^t$ du réseau linéaire avec $a>0$. Sa pente est $t=b/a$. Après $K_t$, la première horizontale occupée dans $\pa$ donne une arête si elle porte au moins deux points, et une récompense nulle pour un singleton. Chaque arête maximale fournit exactement un tel vecteur orienté vers la droite.
+
+En lignes, les vecteurs primitifs entiers sont l’orbite de $e_1$ sous $\Gamma$, de stabilisateur $\Gamma_H=\Gamma\cap H$, où $H=\{I+uE_{21}\}$. Pour une fonction positive du réseau et du vecteur marqué, moyenner d’abord sur la translation torique. Dans l’intégrale sur $\Gamma\backslash\SL_2(\R)$, la somme sur $\Gamma_H\backslash\Gamma$ déplie un domaine fondamental en celui de $\Gamma_H$. Le lemme 7.4 de [MS], (7.17) au niveau un, donne la mesure du groupe en coordonnées $(a,b,u)$, soit $da\,db\,du/\zeta(2)$. On restreint $u$ à $[0,1)$ par quotient par $\Gamma_H$. La formule s’étend des tests intégrables aux fonctions positives par troncature et convergence monotone.
+
+En colonnes, la base est $\mat{a}{\beta}{b}{(1+b\beta)/a}$, $\beta=au$. En posant $b=at$, la mesure marquée devient $a\,da\,dt\,(d\beta/a)/\zeta(2)$. Le transport $K_t$ rend la seconde colonne égale à $(\beta,1/a)^t$ et conserve la loi uniforme de la translation entre les fibres. Un rectangle fondamental de translation est $[0,a)\times[0,1/a)$, par réduction verticale puis horizontale. Pour $a$ fixé, tirer indépendamment $\beta,s$ uniformes sur $[0,a)$ et $\delta$ sur $[0,1/a)$. Noter $G(a)$ la moyenne de (15) sur la première rangée occupée de points $(s+j\beta+a l,\delta+j/a)$, $j,l\in\Z$. Une rangée est occupée dès que sa fenêtre a une longueur au moins égale à $a$. Par (17),
+\[
+ \boxed{\ \cv=\frac{1}{\zeta(2)}\int_0^\infty aG(a)\dd a
+ =\frac6{\pi^2}\int_0^\infty aG(a)\dd a.\ } \tag{18}
+\]
+
+\sect{11}{La bande historique et le raccord à RS02}
+\sub{Retours et arêtes}
+La section linéaire de seuil 2 est paramétrée par
+\[
+ B(a,b)=\mat{a}{b}{0}{a^{-1}},\qquad 0<a,b\le2,\qquad a+b>2.
+\]
+Ici $b$ est l’abscisse de la seconde colonne, distincte de l’ordonnée du vecteur marqué au §10. Le premier vecteur horizontal primitif orienté vers la droite est unique. La seconde colonne de déterminant un est déterminée modulo ce vecteur et l’intervalle $(2-a,2]$ fixe son représentant. Chaque passage correspond à un vecteur primitif devenu horizontal. Sur la bande $\Sigma_A$ définie par $1\le a\le2$, le premier support occupé sélectionne donc une arête de pas $a$ ou un singleton de récompense nulle.
+
+La fibre s’écrit $B(a,b)(\Z^2+z)$, $z=(z_1,z_2)\in[0,1)^2$. Sous le flot affine, les instants de retour sont ceux du cisaillement linéaire. D’après [AC, th. 1.1–1.2], au seuil 1, le toit est $1/(ab)$ et la mesure de section normalisée est $2\,da\,db$. La conjugaison par $\diag(2,1/2)$ double les deux paramètres et divise le temps par quatre. Au seuil 2, le toit est encore $1/(ab)\ge1/4$, la mesure $da\,db/2$. Son toit moyen vaut
+\[
+ \frac12\int_0^2\frac1a\log\frac2{2-a}\dd a
+ =\frac12\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}{12}.
+\]
+Le flot transporte la probabilité uniforme des fibres. Par suspension, le flux de Haar est donc $(6/\pi^2)\,da\,db\,dz$.
+
+\sub{Des temps de séjour à la somme}
+Fixons $0<\eta<1/4$. Sur les boîtes $K_s y$ de pieds $y\in\Sigma_A$, $0\le s<\eta$, prendre la fonction $c(y)/\eta$, nulle ailleurs. Les boîtes sont injectives par séparation des retours et choix des représentants. En intégrant sur le cercle d’une période, chaque retour de la bande apporte exactement $c(y)$, y compris si sa boîte traverse la coupure.
+
+À $a$ fixé, posons $\chi=\{b/a\}$, $v=z_2$, $\sigma=\{z_1+(b/a)z_2\}$. Ces variables ont loi uniforme produit sous $db\,dz/a$, car l’intervalle de $b$ a longueur $a$ et, à $(b,v)$ fixés, $\sigma$ est une translation du cercle. On retrouve $\beta=a\chi$, $s=a\sigma$, $\delta=v/a$ du §10. La ligne 1 est toujours occupée car $2\sqrt{2/a}\ge a$. Seuls $j=0,1$ et un nombre borné d’entiers $l$ interviennent. Les contacts $a^3(\sigma+j\chi+l)^2=2(v+j)$ fixent chacun une valeur de $v$. Par Fubini ils sont négligeables, comme les coutures des cartes et les bords des boîtes. La récompense est bornée puisque $d\le2$ et $|x_i|\le2$. La convergence faible du §8 s’applique à ce test, continu presque partout pour $m$. En particulier, si $y_j$ sont les pieds des retours dans la bande,\[
+ \frac1T\sum_j c(y_j)\longrightarrow\frac6{\pi^2}\int_1^2\int_{2-a}^2\int_{\T^2}c(a,b,z)\dd z\dd b\dd a.
+\]
+
+\sect{12}{Portée du résultat et contrôles de limite}
+\sub{Théorème B · Deux moyennes et deux échelles}
+Posons $I_A=\int_1^2 aG(a)\dd a$. En intégrant le test du §11 contre le flux et en appliquant la même construction à la fonction constante un, on obtient, pour $R\in4\mathbb N_{>0}$, $T=(R/2)^{2/3}$,
+\[
+ \frac1T\sum_{\substack{0\le t_e<T\\1\le a_e\le2}} c_e\longrightarrow
+ \frac6{\pi^2}I_A,\qquad
+ \frac{\mathcal N_A}T\longrightarrow\frac6{\pi^2}\int_1^2 a\dd a=\frac9{\pi^2}.
+\]
+Ici $\mathcal N_A$ compte tous les retours sélectionnés, singletons inclus. La moyenne par retour tend ainsi vers $2I_A/3$. Par (16) et (18), la contribution temporelle des pas hors bande tend vers $\cv-(6/\pi^2)I_A$. Les deux parties omises sont strictement positives.
+
+En effet, pour $a=1/2$, $s=1/4$, $\delta=1/5$, la première ligne a pour extrêmes $\pm1/4$, donnant $c=43/480$. Pour $a=5/2$, $s=5/4$, $\delta=39/100$, $\beta=0$, la ligne 0 est vide et la ligne 1 a pour extrêmes $\pm5/4$ à profondeur $79/100$. La formule (15) est strictement positive. Les inégalités strictes persistent sur des ensembles ouverts de paramètres de mesure positive.
+
+En combinant (1) et (16), on obtient sur cette sous-famille, uniformément en $U,\xi$,
+\[
+ \boxed{\ \Delta_R(U,\xi)=R^{-1/3}I_{4/3}(K)
+ \left(\frac1T\sum_{0\le t_e<T}c_e\right)+o_K(R^{-1/3}).\ }\tag{19}
+\]
+C’est la différence de deux termes normalisés de même limite. L’égalité locale (15) concerne la chaîne parabolique. L’équation (19) ne fournit aucune identification des arêtes de deux enveloppes différentes.
+
+\sub{Contrôle sur le disque · Pourquoi une normale ne suffit pas}
+Pour le disque unité, $U=I$ et $\xi=(\{R-\eta\},0)$ avec $0<\eta<1$ fixé, la dernière colonne est à $R-\eta$. Tout point admissible $(R-d,y)$ vérifie $d\ge\eta$ et $|y|\le\sqrt{2Rd}$. Pour $|\phi|\le\sqrt{\eta}/(4\sqrt{2R})$ et $R$ assez grand,
+\[
+ R-(R-d)\cos\phi-y\sin\phi
+ \ge d\cos\phi-\sqrt{2Rd}\,|\phi|\ge\eta/2 .
+\]
+Sur cet arc de longueur comparable à $R^{-1/2}$, $g_R$ est aussi borné par $\sqrt2$. Sa contribution à $R^{1/3}\Delta_R$ est d’ordre $R^{-1/6}$. Pour $z=(\eta/4)R^{1/3}$, l’arc réalise l’ordre $z^{-3/2}$ de (11). Il ne donne aucune borne inférieure sur l’erreur du périmètre total.
+
+Plus généralement, sur tout ensemble angulaire $E$ de longueur $0<\lambda\le1$, découper l’intégrale en couches à $M=\lambda^{-2/3}$ et utiliser (11) donne
+\[
+ \int_E w_\phi Z_R(\phi)\dd\phi\ \ll_K\ M\lambda+M^{-1/2}\ \ll_K\lambda^{1/3}.
+\]
+Ce contrôle vaut même si l’ensemble est choisi après observation du réseau.
+
+\sect{13}{Références et périmètre de la relecture}
+\sub{Résultats extérieurs utilisés}
+\textbf{[MS] J. Marklof et A. Strömbergsson.} \emph{The distribution of free path lengths in the periodic Lorentz gas and related lattice point problems}. Annals of Mathematics, 172 (2010), 1949–2033. Les numéros ci-dessous renvoient au préprint v2 du 31 mars 2008. \href{https://arxiv.org/pdf/0706.4395}{Texte intégral} \quad \href{https://doi.org/10.4007/annals.2010.172.1949}{Édition publiée}.
+
+{\small
+\textbf{§3.} Corollaires 5.4 et 5.9, pp. 20 et 23, formule (5.38). La carte du cercle vérifie la condition différentielle de 5.4. On applique l’énoncé linéaire 5.9.\par
+\textbf{§8.} Théorème 5.8, p. 23, formule (5.37), pour le paramètre de cisaillement uniforme sur $[-1,0]$.\par
+\textbf{§10.} Lemme 7.4, p. 31, formule (7.17). Le quotient du stabilisateur donne le facteur de cisaillement de masse un.\par}
+\textbf{[R] S. Mozes et N. Shah.} \emph{On the space of ergodic invariant measures of unipotent flows}. Ergodic Theory and Dynamical Systems, 15 (1995), 149–159. Au §5, on utilise la classification de M. Ratner telle que rappelée au §2, pp. 2–3 du \href{https://people.math.osu.edu/shah.595/limitmeasures.pdf}{texte des auteurs}. Résultat original admis comme théorème externe, M. Ratner, \href{https://annals.math.princeton.edu/1991/134-3/p02}{\emph{On Raghunathan’s measure conjecture}}, Annals of Mathematics, 134 (1991), 545–607.
+
+\textbf{[E] \emph{Notes on Ratner’s Theorems}.} Proposition 2 et théorème 4, pp. 1–2, \href{https://lesesvre.perso.math.cnrs.fr/einsiedler-11.pdf}{preuve par le phénomène de Mautner}. Le §5 en donne une démonstration dans la convention de quotient retenue.
+
+\textbf{[AC] J. S. Athreya et Y. Cheung.} \emph{A Poincaré section for the horocycle flow on the space of lattices}. \href{https://arxiv.org/pdf/1206.6597}{arXiv:1206.6597v2}, théorèmes 1.1–1.2, section, toit et mesure invariante. La suspension fournit le flux au §11.
+
+\sub{Contexte et statut documentaire}
+Pour le modèle à rotation et translation aléatoires, voir B. H. Ngoc et M. Reitzner, \href{https://arxiv.org/abs/2003.06864}{\emph{Expected mean width of the randomized integer convex hull}}. Le passage à un réseau fixé repose ici sur la loi jointe des §§3–5 et le contrôle déterministe du §7.
+
+Les conventions de la parabole proviennent du dictionnaire Dynagénèse du 6 octobre 2026 et de RS02 v0.1. Le manuscrit sur le déficit randomisé v0.3 du 8 octobre fournit les arguments de disque tangent, de transport et de rangées, repris ici. La démonstration inclut les passages nécessaires de l’annexe A du 5 décembre.
+
+\lead{Version 0.2.} La rédaction intègre les avis Claude H3 v0.1 (§8, A1–A9), Codex H3 v0.1 (§11) et leur arbitrage du 7 décembre. Les relectures assistées par IA portaient sur la v0.1. La présente version est soumise à examen humain. Elle ne revendique ni priorité, ni valeur décimale certifiée, ni terme suivant, ni transfert de fluctuations arithmétiques. La preuve est indépendante de l’hypothèse de Riemann.
+\label{fin}
+\end{document}

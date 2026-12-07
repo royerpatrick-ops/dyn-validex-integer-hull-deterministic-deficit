@@ -1,0 +1,409 @@
+% !TeX program = xelatex
+% UTF-8. Run XeLaTeX twice. References are embedded.
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=23mm,bottom=23mm,left=23mm,right=23mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\definecolor{ink}{HTML}{132F4A}
+\definecolor{teal}{HTML}{006B69}
+\definecolor{stone}{HTML}{486071}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+pdftitle={Uniform Deterministic Asymptotics for the Perimeter Deficit of Planar Integer Hulls},
+pdfauthor={Patrick Royer — Dynagénèse},pdfsubject={Candidate proof for mathematical review. English translation.}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}\bfseries DYNAGÉNÈSE\quad / \quad RS02-H3}
+\fancyhead[R]{\sffamily\small\color{stone}Geometry of numbers \quad • \quad v0.2 EN}
+\fancyfoot[L]{\sffamily\small\color{stone}Candidate proof \quad / \quad 7 December 2026}
+\fancyfoot[R]{\sffamily\small\thepage\quad/\quad\pageref*{fin}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\linespread{1.09}\raggedright\raggedbottom
+\newcommand{\sect}[2]{\clearpage\pdfbookmark[1]{#1. #2}{s#1}%
+{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont #1.\enspace #2\par}\vspace{2pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}\newcommand{\E}{\mathbb E}\newcommand{\one}{\mathbf 1}
+\newcommand{\lin}{\mathrm{lin}}\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\cv}{C_{\mathrm{void}}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\SO}{\mathrm{SO}}\newcommand{\SL}{\mathrm{SL}}\newcommand{\ASL}{\mathrm{ASL}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\eps}{\varepsilon}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\pa}{\mathcal P}\newcommand{\cc}{\mathbb S^1}
+\newcommand{\finp}{\hfill$\square$}
+\begin{document}
+\pdfbookmark[0]{Perimeter deficit of planar integer hulls}{intro}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont
+Uniform Deterministic Asymptotics for the\\Perimeter Deficit of Planar Integer Hulls\par}
+{\sffamily\large\color{teal}The leading term is uniform in rotation and translation\par}
+\vspace{4pt}
+\textbf{Patrick Royer} \quad Independent researcher, Dynagénèse\\
+{\small Working paper for specialist review. AI-assisted writing and translation. The French original is the reference version.}
+
+\sub{Abstract}
+Cauchy’s formula expresses the deficit as an integral over the normal directions of a single body. In a frame based at the point of contact, the rescaled lattice has a limiting distribution on affine lattices. A dual lattice estimate controls deep caps even when the placement of the lattice varies with scale. We propose a proof of the leading term in the deficit and identify its coefficient using the edges of a parabolic chain.
+
+\sub{Theorem A · Statement under review}
+Let $K\subset\R^2$ be a fixed compact convex set with nonempty interior and $C^2$ boundary of strictly positive curvature $\kappa$. For $R>0$, $U\in\SO(2)$ and $\xi\in\T^2=\R^2/\Z^2$, put
+\[
+ L=U(\Z^2+\xi),\qquad Q_R=\operatorname{conv}(RK\cap L),\qquad
+ \Delta_R(U,\xi)=P(RK)-P(Q_R),
+\]
+where $P$ denotes perimeter. Then, as $R$ tends to infinity through positive real values,
+\[
+ \boxed{\ \lim_{R\to\infty}\sup_{U,\xi}
+ \left|R^{1/3}\Delta_R(U,\xi)-\cv I_{4/3}(K)\right|=0,\qquad
+ I_{4/3}(K)=\int_{\partial K}\kappa^{4/3}\dd s.\ }\tag{1}
+\]
+The universal constant for this model is defined using Haar probability $m$ on unimodular affine lattices in the plane,
+\[
+ A_z=\{(X,Y):X^2/2\le Y\le z\},\quad
+ v(z)=m\{\Lambda:\Lambda\cap A_z=\varnothing\},\quad
+ 0<\cv=\int_0^\infty v(z)\dd z<\infty. \tag{2}
+\]
+For each $R$, the same lattice is used for all normal directions. The pairs $(U,\xi)$ may vary arbitrarily with $R$. Uniformity is asserted over these pairs for one fixed $K$.
+
+\sub{Proof outline}
+Sections 1–7 prove (1) using definition (2). Sections 8–12 derive the row formula and the connection with the parabolic sum. The condition $4\mid R$ concerns the period chosen in the second argument. Section 13 lists the references. Independent human verification and a determination of priority remain outstanding.
+
+\sect{1}{The deficit as an integral over empty caps}
+For $\phi\in\R/(2\pi\Z)$, write $n_\phi=(\cos\phi,\sin\phi)$, $\tau_\phi=(-\sin\phi,\cos\phi)$ and let $p_\phi$ denote the point on the boundary of $K$ with outward normal $n_\phi$. Strictly positive curvature gives a parametrization by the normal with
+\[
+ p'_\phi=\rho_\phi\tau_\phi,\qquad \rho_\phi=1/\kappa_\phi,\qquad
+ 0<\kappa_-\le\kappa_\phi\le\kappa_+,\qquad r=\min_\phi\rho_\phi.
+\]
+Angles are measured in radians. Depending on the set involved, $|E|$ means angular length or planar area.
+
+\sub{An interior disk for each normal}
+For a convex body $B$ write $h_B(n)=\max_{x\in B}n\cdot x$. Let $H(\phi)=h_K(n_\phi)$. Differentiating $p_\phi\cdot n_\phi$ gives $H'=p_\phi\cdot\tau_\phi$ and then $H+H''=\rho_\phi$. Fix $\phi_0$ and $b=p_{\phi_0}-rn_{\phi_0}$. For $|t|\le\pi$,
+\[
+ H(\phi_0+t)-b\cdot n_{\phi_0+t}-r
+ =\int_0^t(\rho_{\phi_0+v}-r)\sin(t-v)\dd v\ \ge0.
+\]
+Both sides solve the same equation $f''+f=\rho_{\phi_0+t}-r$ with zero initial data. For $t<0$, both the sine and the orientation of the integral change sign. Comparison of support functions gives $\overline B(b,r)\subset K$.
+
+Assume from now on that $rR\ge\sqrt2$. The dilated disk contains all four vertices of any lattice square containing its center. Thus $Q_R$ has nonempty interior uniformly in $U,\xi$.
+
+\sub{The curvature weight}
+Set $g_R(\phi)=h_{RK}(n_\phi)-h_{Q_R}(n_\phi)$, $w_\phi=\kappa_\phi^{1/3}$, $q_\phi=w_\phi R^{-1/3}$ and $Z_R(\phi)=g_R(\phi)/q_\phi$. We sometimes suppress $U,\xi$ in the notation. Cauchy’s formula integrates the width over $[0,\pi]$, equivalently the support function over $[0,2\pi]$. The layer-cake representation gives
+\[
+ \begin{aligned}
+ R^{1/3}\Delta_R(U,\xi)&=\int_0^{2\pi} w_\phi Z_R(\phi)\dd\phi
+ =\int_0^\infty F_R^{U,\xi}(z)\dd z,\\
+ F_R^{U,\xi}(z)&=\int_0^{2\pi} w_\phi\,\one_{\{Z_R(\phi)>z\}}\dd\phi .
+ \end{aligned}\tag{3}
+\]
+A linear functional on $Q_R$ attains its maximum on $RK\cap L$. Thus $Z_R>z$ means that $L$ misses the closed cap of depth $q_\phi z$. A point on the boundary counts as a hit. Finally, $d\phi=\kappa\,ds$ yields $\int_0^{2\pi}w_\phi\dd\phi=I_{4/3}(K)$.
+
+\sect{2}{The contact frame and the linear projection}
+\sub{Geometry at bounded depth}
+The matrix $O_\phi$ has rows $\tau_\phi^t$ and $-n_\phi^t$ and determinant one. Using column vectors, define
+\[
+ B_{R,\phi}(x)=\diag(q_\phi,q_\phi^{-1})O_\phi(x-Rp_\phi),\quad
+ \Lambda_R(\phi)=B_{R,\phi}(L),\quad
+ A_{R,\phi,z}=B_{R,\phi}(RK)\cap\{Y\le z\}.
+\]
+The coordinate $Y$ measures rescaled inward depth. At the scale of $K$, near the point of contact, the height of the graph is
+$\kappa_\phi s^2/2+s^2 e_\phi(s)$, with $\sup_\phi|e_\phi(s)|\to0$ as $s\to0$. This follows from Taylor’s formula with integral remainder in a compact family of $C^2$ charts obtained by rotating the tangent. Strict convexity and compactness give a uniform positive lower bound on depth away from these neighborhoods.
+
+After dilation and change of frame, $s=X/(Rq_\phi)$ and the height becomes
+\[
+ \frac{X^2}{2}+\frac{X^2}{\kappa_\phi}\, e_\phi\!\left(\frac{X}{Rq_\phi}\right). \tag{4}
+\]
+For $0\le z\le M$ with a fixed upper bound, the local lower bound $\kappa_-s^2/4$ confines all caps to a fixed rectangle for $R$ sufficiently large. In this rectangle the body lies locally above the graph. The error in (4) tends to zero uniformly there.
+
+\sub{Spaces of lattices and angular measure}
+Put $X_{\lin}=\SL_2(\R)/\SL_2(\Z)$ and $X_{\aff}=\ASL_2(\R)/\ASL_2(\Z)$, where $\ASL_2(\R)=\SL_2(\R)\ltimes\R^2$. With the quotient topology these spaces are locally compact, metrizable and separable. Write $m_{\lin}$ and $m$ for their Haar probabilities. The projection $\pi$ forgets the translation. On $\pi^{-1}(\ell)=\R^2/\ell$ the conditional measure of $m$ is the uniform probability on translations.
+
+Take any sequence $R_j\to\infty$, $U_j=r_{\alpha_j}$, $\xi_j\in\T^2$, where $r_\alpha$ denotes rotation by $\alpha$. Pass to a subsequence for which $\alpha_j\to\alpha_*$ on the circle. We seek the limit of the law $\nu_j$ of $(\phi,\Lambda_{R_j}(\phi))$ under $d\phi/(2\pi)$ for the lattice $L_j=U_j(\Z^2+\xi_j)$.
+
+\lead{Proposition 1.} This law converges to $d\phi/(2\pi)\otimes m$. We derive its linear projection in §3, prove affine invariance in §4 and identify the law in §5. The joint law retains the angle on which the weight in (3) depends.
+\sect{3}{Equidistribution with the angle retained}
+\sub{External result and quotient convention}
+To apply Marklof–Strömbergsson [MS, Cor. 5.9], transpose the bases. A column lattice $g\Z^2$ becomes $\Z^2g^t$ and the quotient becomes $\Gamma\backslash\SL_2(\R)$, with $\Gamma=\SL_2(\Z)$. In dimension two at level one, put $\Phi_t=\diag(e^{-t},e^t)$.
+
+We use the following specialization. Let $D$ be an open subset of $\R$, let $\lambda$ be a probability measure on $D$ with a density, and let $E_1:D\to\SO(2)$ be smooth with the derivative of $x\mapsto e_1E_1(x)^{-1}$ nonzero almost everywhere, where $e_1=(1,0)$. For uniformly bounded continuous tests $f_t$ on $D\times X_{\lin}$ converging to $f$ uniformly on compact sets, the corollary gives, with initial matrix $I$,
+\[
+ \int_D f_t(x,\Gamma E_1(x)\Phi_t)\dd\lambda(x)
+ \ \longrightarrow\ \int_D\int_{X_{\lin}} f(x,g)\dd m_{\lin}(g)\dd\lambda(x). \tag{5}
+\]
+This corollary refers to Corollary 5.4 to specify $E_1$. The irrationality hypothesis in the affine statement of 5.4 does not enter (5).
+
+\sub{Rotations that vary along the sequence}
+For $t_j=\tfrac13\log R_j$ and $d_\phi=\diag(\kappa_\phi^{1/3},\kappa_\phi^{-1/3})$, the transposed linear basis is $U_j^tO_\phi^t\Phi_{t_j}d_\phi$. Since $O_\phi^t=r_{\phi+\pi/2}$, changing variables by $x=\phi-\alpha_j$ keeps the initial matrix fixed. Take $D=(0,2\pi)$, $\dd\lambda=dx/(2\pi)$ and, for $F$ bounded and continuous on the product of the circle and $X_{\lin}$, let
+\[
+ E_1(x)=r_{x+\pi/2},\qquad f_j(x,g)=F(x+\alpha_j,g\,d_{x+\alpha_j}).
+\]
+The omitted point is null. The vector $e_1E_1(x)^{-1}=(-\sin x,\cos x)$ has unit speed. The tests are bounded by $\|F\|_\infty$ and converge uniformly on compact sets by joint continuity and compactness of the circle. Passing to strictly increasing times and extending $f_j$ as a constant in time on $[t_j,t_{j+1})$ allows us to apply (5).
+
+At time $t_j$ the left-hand side of (5) is exactly the integral of $F$ against the projected joint law. In the limit, right invariance of Haar measure removes the factor $d_{x+\alpha_*}$ and rotation of the circle removes $\alpha_*$. Thus
+\[
+ (\mathrm{id},\pi)_*\nu_j\ \Longrightarrow\ \frac{d\phi}{2\pi}\otimes m_{\lin}. \tag{6}
+\]
+The initial lattice is deterministic. The angle integrated in (5) comes from Cauchy’s formula. Translation has played no role in the linear projection.
+
+The projection is a locally trivial bundle with compact torus fibers. It is proper, as is seen by covering a compact subset of the base by finitely many neighborhoods with compact closures in trivializing charts. Tightness of the projected laws therefore gives tightness of $\nu_j$.
+
+\sect{4}{The affine flow induced by moving the normal}
+\sub{Exact computation and regularity}
+For fixed $s$, take $\delta=sR^{-2/3}$, $q=q_\phi$, $q'=q_{\phi+\delta}$. The transformation $P_{R,\phi,s}=B_{R,\phi+\delta}B_{R,\phi}^{-1}$ maps $\Lambda_R(\phi)$ to $\Lambda_R(\phi+\delta)$ for each initial lattice. Its linear and translation parts are
+\[
+ \mat{(q'/q)\cos\delta}{q'q\sin\delta}{-\sin\delta/(q'q)}{(q/q')\cos\delta},
+ \qquad
+ \begin{pmatrix}
+ -Rq'\int_0^\delta \rho_{\phi+v}\cos(\delta-v)\dd v\\[2pt]
+ (R/q')\int_0^\delta \rho_{\phi+v}\sin(\delta-v)\dd v
+ \end{pmatrix}. \tag{7}
+\]
+Indeed $O_{\phi+\delta}O_\phi^t=r_{-\delta}$ and $p_{\phi+\delta}-p_\phi=\int_0^\delta\rho_{\phi+v}\tau_{\phi+v}\dd v$. Projection onto the new inward normal accounts for the positive sign of the second component in (7).
+
+Let $\omega_\kappa$ be the angular modulus of continuity of curvature. The function $\rho$ and the powers of $\kappa$ in (7) have moduli bounded by $C_K\omega_\kappa$. Setting $u=s\kappa_\phi^{-2/3}$, define
+\[
+ K_u(X,Y)=(X-u,Y-uX+u^2/2),\qquad K_uK_v=K_{u+v}.
+\]
+For $|s|\le S$, using a matrix norm on the homogeneous representation of affine maps,
+\[
+ \sup_\phi\|P_{R,\phi,s}-K_u\|
+ \le C_{K,S}\big[\omega_\kappa(SR^{-2/3})+R^{-4/3}\big]. \tag{8}
+\]
+To see this, replace $\rho_{\phi+v}$ by $\rho_\phi$ in the integrals. Before multiplication, the respective errors are $O_K(|\delta|\omega_\kappa(|\delta|))$ and $O_K(\delta^2\omega_\kappa(|\delta|))$. The remaining integrals are $\rho_\phi\sin\delta$ and $\rho_\phi(1-\cos\delta)$. Hence the leading translation terms are $-u$ and $u^2/2$. In the matrix, the lower left entry tends to $-u$ and the upper right entry is $O_{K,S}(R^{-4/3})$. The remaining trigonometric errors have the same order after rescaling. Uniform continuity of $\kappa$ suffices.
+
+\sub{From the exact identity to invariance}
+The map $T_s(\phi,\Lambda)=(\phi,K_{s\kappa_\phi^{-2/3}}\Lambda)$ is a homeomorphism with inverse $T_{-s}$. Let $\nu$ be a subsequential limit of $\nu_j$. The change of variable $\phi\mapsto\phi+\delta$ preserves $d\phi$. For any continuous compactly supported test, the original identity and (8) allow us to replace $(\phi+\delta,P_{R,\phi,s}\Lambda)$ by $T_s(\phi,\Lambda)$ with integrated error tending to zero. Tightness reduces the argument to compact sets, on which the action is uniformly continuous for the parameters in question. Hence $(T_s)_*\nu=\nu$.
+
+\lead{Why the contact point matters.} Removing the horizontal displacement $-u$ together with the vertical translation would leave the zero-translation section invariant under the shear. It would support a law with Haar projection distinct from affine Haar measure. Section 5 uses the first coordinate of the generator to rule this out.
+
+\sect{5}{Rigidity of conditional affine laws}
+Disintegrate $\nu=d\phi/(2\pi)\,\mu_\phi$. By (6) and uniqueness of disintegration, $\pi_*\mu_\phi=m_{\lin}$ almost everywhere. For each $s\in\mathbb Q$, invariance from §4 gives $(K_{s\kappa_\phi^{-2/3}})_*\mu_\phi=\mu_\phi$ almost everywhere. The countable intersection of these sets still has full measure. At any such angle, the invariant times form a closed subgroup containing the dense set $\kappa_\phi^{-2/3}\mathbb Q$. Thus the conditional law is invariant under the entire flow. This argument disintegrates the joint limit without assuming a pointwise limit in $\phi$.
+
+\sub{Lemma 1 · Uniqueness of the affine law}
+Any probability $\mu$ on $X_{\aff}$ invariant under $(K_u)$ with projection $m_{\lin}$ equals $m$.
+
+\textbf{Ergodicity of the projection.} In row convention, the transpose of the shear $h_u=\mat{1}{0}{-u}{1}$ acts on the right by the upper unipotent subgroup. Theorem 4 of [E] gives ergodicity of Haar measure. We recall the argument. In the unitary representation on $L^2$, let $f$ be fixed by $n(t)=I+tE_{12}$ and set $\bar n(t)=I+tE_{21}$. For $a>0$,
+\[
+ n((a-1)/t)\,\bar n(t)\,n((a^{-1}-1)/t)
+ =\mat{a}{0}{t}{a^{-1}}\longrightarrow\diag(a,a^{-1}).
+\]
+By invariance and strong continuity, the matrix coefficient of the product at $(f,f)$ tends to $\|f\|^2$. Thus the full positive diagonal subgroup fixes $f$. It contracts $\bar n(v)$ by conjugation as $a\to\infty$. Unitarity then implies that $f$ is invariant under $\bar n(v)$. The two subgroups generate $\SL_2(\R)$, whose invariants on the transitive quotient are almost everywhere constant.
+
+\textbf{Classification.} Decompose $\mu$ into $K_u$-ergodic components. Their projections are $h_u$-invariant with barycenter the ergodic probability $m_{\lin}$. By extremality almost all projections equal $m_{\lin}$. Fix such a component $\sigma$. Its invariance group $L_\sigma$ is closed by continuity of the action. The component is also ergodic under the group generated by the unipotent subgroups of its stabilizer since this group contains the flow once we show it is unipotent. The homogeneous generator of $K_u$ is $\left(\begin{smallmatrix}N&v\\0&0\end{smallmatrix}\right)$, where $N=-E_{21}$ and $v=(-1,0)^t$. Its cube vanishes. The flow is Ad-unipotent. By Ratner [R], the support of $\sigma$ is a closed orbit of $L_\sigma$.
+
+\textbf{Ruling out a proper subgroup.} Its Lie algebra projects onto $\mathfrak{sl}_2$. Otherwise the projected orbit would be Haar-null by the constant rank theorem and a countable chart cover, even if dense. The kernel, invariant under the standard representation, is $0$ or $\R^2$. In the former case $D=\diag(1,-1)$ has a unique lift, say $(D,b)$. Since $[D,N]=-2N$, uniqueness forces $Dv-Nb=-2v$. Its first coordinate would give $-1=2$. The Lie algebra is therefore all of $\mathfrak{asl}_2$. By connectedness $L_\sigma=\ASL_2(\R)$ and $\sigma=m$. This proves the lemma and Proposition 1.\finp
+
+\sect{6}{Moving caps and an empty rectangle}
+\sub{Passing to indicators}
+For any bounded Borel set $B$ in the plane, averaging over the torus of a linear lattice of covolume one gives, by tiling,
+\[
+ \int_{X_{\aff}}\#(\Lambda\cap B)\dd m(\Lambda)=|B|.
+\]
+If $B$ is compact with boundary of area zero, almost no affine lattice meets its boundary. The void indicator is continuous outside this event. Indeed, in a local chart of bases and translations, a uniform bound on inverses leaves only finitely many candidate indices near $B$.
+
+Fix $z\ge0$. For $0<\eps<1$, define
+\[
+ A_z^-=\{X^2/2+\eps\le Y\le z\},\qquad
+ A_z^+=\{X^2/2-\eps\le Y\le z\}.
+\]
+Both sets are compact, possibly empty, with null boundaries. By (4), $A_z^-\subset A_{R,\phi,z}\subset A_z^+$ uniformly in $\phi$ for all sufficiently large $R$. The void indicators are ordered in reverse. The Portmanteau theorem applied to tests weighted by $w_\phi$ and Proposition 1 thus bound the limits in (3) on either side. The difference of the probabilities is bounded by $|A_z^+\setminus A_z^-|\to0$. Hence
+\[
+ F_R^{U,\xi}(z)\longrightarrow I_{4/3}(K)\,v(z) \qquad(z\ \text{fixed}). \tag{9}
+\]
+Convergence is uniform in $U,\xi$ for fixed $z$. Failure would give a sequence with a gap bounded away from zero. A subsequence with converging rotations would contradict the preceding argument.
+
+\sub{Lemma 2 · A witness in the dual lattice}
+Let $\ell+t$ be a full-rank affine lattice in the plane. If a closed rectangle with half-side lengths $W,H>0$ in orthonormal coordinates is empty, there exists $k\in\ell^*\setminus\{0\}$ with
+\[
+ W|k_1|\le1,\qquad H|k_2|\le1,\qquad
+ \ell^*=\{k:k\cdot x\in\Z\ \text{for all }x\in\ell\}. \tag{10}
+\]
+\textbf{Proof.} Recenter and apply $S=\diag(1/W,1/H)$. The empty square contains the unit disk. The covering radius of $S\ell$ is therefore at least one. Complete a shortest vector, necessarily primitive, of length $l$ to a basis. Reduce the projection of the second vector onto the first to $[-l/2,l/2]$. The row spacing $d$ then satisfies $d\ge\sqrt3\,l/2$. Choosing the nearest row and then the nearest point on it bounds the covering radius by $\sqrt{d^2+l^2}/2\le d$. Thus $d\ge1$. The vector normal to the rows of length $1/d$ belongs to $(S\ell)^*=S^{-t}\ell^*$. Mapping back by $S^t$ gives (10).\finp
+
+\sect{7}{Angular tails and proof of Theorem A}
+\sub{A uniform bound at every depth}
+For $rR\ge\sqrt2$ and $0<h=q_\phi z\le\sqrt2$, the slice of the tangent disk between depths $h/2$ and $3h/4$ contains a rectangle with half-side lengths
+\[
+ W=\sqrt{rRh-h^2/4}\ \ge\sqrt{rRh/2},\qquad H=h/8 .
+\]
+Indeed, the half-width of the disk increases up to depth $rR$. If $h\ge\sqrt2$, the cap contains the disk of radius $\sqrt2/2$ tangent at the same point. This radius is the covering radius of the unit square lattice, with contacts included. Hence $E_R(z)=\{\phi:Z_R(\phi)>z\}$ is empty whenever $z\ge\sqrt2\,\kappa_-^{-1/3}R^{1/3}$.
+
+For $z\ge1$ and $\phi\in E_R(z)$, Lemma 2 gives $k\in U\Z^2\setminus\{0\}$, since the underlying linear lattice is self-dual. With $C=\max\{(2/(r\kappa_-^{1/3}))^{1/2},8\kappa_-^{-1/3}\}$,
+\[
+ |k\cdot\tau_\phi|\le A=C R^{-1/3} z^{-1/2},\qquad
+ |k\cdot n_\phi|\le B=C R^{1/3} z^{-1}.
+\]
+In the nonempty range, $A/B=R^{-2/3}\sqrt z=O_K(R^{-1/2})$. For $R$ sufficiently large, $|k|\le2B$. If $2B<1$ the sum is empty. Otherwise for each $k$ the first constraint occupies at most $4\arcsin(\min(1,A/|k|))\le2\pi A/|k|$ radians. The annulus $j\le|k|<j+1$, $j\ge1$, contains at most $24j$ vectors by comparing disjoint disks of radius $1/2$ with the enlarged annulus. Hence
+\[
+ |E_R(z)|\le 2\pi A\sum_{0<|k|\le2B}|k|^{-1}
+ \le48\pi A\lfloor2B\rfloor\le96\pi C^2 z^{-3/2}. \tag{11}
+\]
+\sub{Taking the limit and bounding the remainder}
+For $z<1$ use $|E_R(z)|\le2\pi$. By (9), the limit inherits the same weighted bound. This proves finiteness in (2). Positivity follows from $v(z)\ge1-|A_z|$ with $|A_z|=4\sqrt2\,z^{3/2}/3$. Put $I=I_{4/3}(K)$ and
+\[
+ \epsilon_R(M)=\sup_{\substack{U,\xi\\0\le z\le M}}
+ |F_R^{U,\xi}(z)-I v(z)|.
+\]
+Since $|v(z')-v(z)|\le\big||A_{z'}|-|A_z|\big|$, continuity of $v$, monotonicity in $z$ and (9) on a finite mesh give $\epsilon_R(M)\to0$ for fixed $M$. Integrating (11) for both tails yields, for $M\ge1$,
+\[
+ \sup_{U,\xi}|R^{1/3}\Delta_R-I\cv|
+ \le M\epsilon_R(M)+384\pi C^2\kappa_+^{1/3} M^{-1/2}. \tag{12}
+\]
+Letting $R$ and then $M$ tend to infinity proves (1). Dependence on $K$ includes the curvature bounds and modulus of continuity. The convergence used in (9) remains qualitative.\finp
+
+\sect{8}{The parabola over a full period}
+To compute the constant and compare it with RS02, we use the region $\pa=\{(x,y):y\ge x^2/2\}$. The flow $K_u$ from §4 preserves $y-x^2/2$. For an affine lattice $\Lambda$, set
+\[
+ D_\Lambda(t)=\min_{(x,y)\in\Lambda\cap\pa}(y-tx+t^2/2).
+\]
+The region contains arbitrarily large disks and hence points of $\Lambda$. The cost is at least $(x-t)^2/2$. On any compact interval of slopes, a fixed admissible point bounds the minimum from above and thus bounds $|x|$ and $|y|$ for every minimizer. Locally the minimum reduces to a finite family and defines a continuous function. We have
+\[
+ D_{K_u\Lambda}(t)=D_\Lambda(t+u),\qquad
+ D_\Lambda(t)>z\ \Longleftrightarrow\ K_t\Lambda\cap A_z=\varnothing. \tag{13}
+\]
+
+\sub{Proposition 2 · Deterministic time average}
+Let $R\in4\mathbb N_{>0}$, $\gamma=(2/R)^{1/3}$, $D_\gamma=\diag(\gamma,\gamma^{-1})$, $\Lambda_0=D_\gamma\Z^2$ and $T=\gamma^{-2}$. Then
+\[
+ K_T\Lambda_0=\Lambda_0,\qquad \frac1T\int_0^T D_{\Lambda_0}(t)\dd t\longrightarrow\cv.
+ \tag{14}
+\]
+Indeed $D_\gamma^{-1}h_TD_\gamma=h_1$ and $D_\gamma^{-1}(-T,T^2/2)^t=(-R/2,R/4)^t\in\Z^2$. The time measures over one period are therefore invariant under $K$. For $0\le\theta<1$ the transposed linear basis is
+\[
+ (h_{T\theta}D_\gamma)^t=\mat{1}{-\theta}{0}{1}\diag(\gamma,\gamma^{-1}).
+\]
+Theorem 5.8 of [MS], formula (5.37), with $x=-\theta$ uniform on $[-1,0]$, $t=\log(1/\gamma)$, $M=I$ and level one gives convergence of the projected time measures to $m_{\lin}$ directly. By properness and Lemma 1, every affine limit is $m$.
+
+\sub{The tail over a period}
+For $z\ge1$, $A_z$ contains the rectangle $|X|\le\sqrt z$, $z/2\le Y\le z$. The dual linear lattice at $T\theta$ has vectors $((k+m\theta)/\gamma,\gamma m)$ with $(k,m)\in\Z^2$. By (10), an empty cap forces
+\[
+ 0<|m|\le4/(\gamma z),\qquad \|m\theta\|_{\R/\Z}\le\gamma/\sqrt z .
+\]
+Indeed $m=0$ would force $k=0$ since $\gamma<1$. Each multiplication by $m\ne0$ preserves uniform measure on the circle. The union of the events has measure at most $16z^{-3/2}$. The boundaries of $A_z$ are $m$-null in the sense of §6. Layer-cake integration and dominated convergence prove (14).\finp
+
+\sect{9}{An identity for maximal edges}
+\sub{The lower chain and its intervals}
+The lower boundary of the convex hull of $\Lambda\cap\pa$ is a convex polygonal graph over the entire real line. Indeed, the covering radius gives admissible points with arbitrarily large abscissas of both signs. For a compact interval $J$, choose two such points strictly bracketing $J$. Their segment bounds the graph from above in a neighborhood of $J$, and the parabola bounds it from below. Supporting slopes on $J$ are therefore bounded by secant slopes to the two bracketing points.
+
+One may start with the closed hull. For slopes bounded as above, §8 leaves only finitely many candidates even if the minimum is increased by one. More precisely, the costs, bounded below by $(x-t)^2/2$, tend uniformly to infinity as $|x|\to\infty$. The same holds for bounded abscissas as $y\to\infty$. The lower support function, locally a minimum of affine functions of $t$ after subtracting $t^2/2$, therefore coincides on each bounded slope interval with that of a finite polygon. Its exposed faces are segments between extreme minimizers, which belong to the original hull. This justifies the graph description and local finiteness.
+
+\sub{Integration over an edge}
+For a maximal edge $e$ of slope $t_e$ with abscissas $X_L<X_R$, apply $K_{t_e}$. The points in its row form a horizontal progression of primitive step $a_e>0$. Those in $\pa$ have extreme abscissas $x_i=X_i-t_e$ in the window $[-\sqrt{2d},\sqrt{2d}]$, where $d=D_\Lambda(t_e)$.
+
+This is the lowest occupied row after transport, since any lower admissible point would contradict minimality at slope $t_e$. The affine map $K_{t_e}$ preserves the region and transforms point differences by its linear part.
+
+If $x_L>0$, the predecessor $x_L-a_e$ still belongs to the window since $x_L+a_e\le x_R$. This contradicts extremality. The symmetric argument gives $x_L\le0\le x_R$, hence $X_L\le t_e\le X_R$. The slope of the previous edge is at most $X_L$ and that of the next edge at least $X_R$. The left vertex minimizes on $[X_L,t_e]$ and the right vertex on $[t_e,X_R]$. With $u=t-t_e$,
+\[
+ \begin{aligned}
+ \int_{X_L}^{X_R}D_\Lambda(t)\dd t
+ &=\int_{x_L}^0(d-ux_L+u^2/2)\dd u
+   +\int_0^{x_R}(d-ux_R+u^2/2)\dd u\\
+ &=d(x_R-x_L)-\frac{x_R^3-x_L^3}{3}=:c_e\ge0 .
+ \end{aligned}\tag{15}
+\]
+For $\Lambda_0$, $K_T$ shifts slopes and abscissas simultaneously by $-T$. The intervals $[X_L,X_R)$ tile the line and this shift permutes them. Taking $0\le t_e<T$ selects one representative per orbit. Cutting the intervals at multiples of $T$ and folding them onto $[0,T)$ gives, by periodicity of $D_{\Lambda_0}$,
+\[
+ \frac1T\sum_{0\le t_e<T}c_e=\frac1T\int_0^T D_{\Lambda_0}(t)\dd t\ \longrightarrow\ \cv. \tag{16}
+\]
+
+\sect{10}{The coefficient from primitive rows}
+\sub{Stationary transport under Haar measure}
+Under $m$, the process $D_\Lambda$ is stationary by (13) and $\E_m D_\Lambda(0)=\cv$. Assign the mass in (15) to the slope of each edge. For two Borel sets $B,C\subset\R$, put
+\[
+ M_\Lambda(B,C)=\sum_e\one_{\{t_e\in C\}}
+ \int_{B\cap[X_L(e),X_R(e))}D_\Lambda(t)\dd t .
+\]
+These objects are measurable by enumerating points in a local basis and comparing their costs. With $I_j=[j,j+1)$, simultaneous covariance of both coordinates under $K_u$, invariance of $m$ and Tonelli’s theorem give
+\[
+ \cv=\sum_{j\in\Z}\E_m M_\Lambda(I_0,I_j)
+ =\sum_{j\in\Z}\E_m M_\Lambda(I_{-j},I_0)
+ =\E_m\sum_{t_e\in I_0}c_e . \tag{17}
+\]
+Nonnegativity justifies these equalities before we have an independent estimate on rows.
+
+\sub{Unfolding a marked vector}
+Mark a primitive vector $(a,b)^t$ of the linear lattice with $a>0$. Its slope is $t=b/a$. After applying $K_t$, the lowest occupied horizontal row in $\pa$ contributes an edge if it contains at least two points and zero reward for a singleton. Each maximal edge gives exactly one such rightward vector.
+
+In row convention the primitive integer vectors form the orbit of $e_1$ under $\Gamma$ with stabilizer $\Gamma_H=\Gamma\cap H$, where $H=\{I+uE_{21}\}$. For a nonnegative function of the lattice and marked vector, average first over the translation torus. In the integral over $\Gamma\backslash\SL_2(\R)$ the sum over $\Gamma_H\backslash\Gamma$ unfolds a fundamental domain into one for $\Gamma_H$. Lemma 7.4 of [MS], (7.17) at level one, gives the group measure in coordinates $(a,b,u)$ as $da\,db\,du/\zeta(2)$. Restrict $u$ to $[0,1)$ by taking the quotient by $\Gamma_H$. Truncation and monotone convergence extend the formula from integrable tests to nonnegative functions.
+
+In columns, the basis is $\mat{a}{\beta}{b}{(1+b\beta)/a}$, $\beta=au$. Setting $b=at$ gives the marked measure $a\,da\,dt\,(d\beta/a)/\zeta(2)$. Transport by $K_t$ sends the second column to $(\beta,1/a)^t$ and preserves the uniform law of translation between fibers. A fundamental rectangle for translations is $[0,a)\times[0,1/a)$, by vertical then horizontal reduction. For fixed $a$, take $\beta,s$ independently uniform on $[0,a)$ and $\delta$ independently uniform on $[0,1/a)$. Let $G(a)$ be the mean of (15) on the lowest occupied row of points $(s+j\beta+a l,\delta+j/a)$, $j,l\in\Z$. A row is occupied whenever its window has length at least $a$. By (17),
+\[
+ \boxed{\ \cv=\frac{1}{\zeta(2)}\int_0^\infty aG(a)\dd a
+ =\frac6{\pi^2}\int_0^\infty aG(a)\dd a.\ } \tag{18}
+\]
+
+\sect{11}{The original band and the link to RS02}
+\sub{Returns and edges}
+The linear section at threshold 2 has the parametrization
+\[
+ B(a,b)=\mat{a}{b}{0}{a^{-1}},\qquad 0<a,b\le2,\qquad a+b>2.
+\]
+Here $b$ is the abscissa of the second column, distinct from the ordinate of the marked vector in §10. The rightward primitive horizontal vector is unique. The determinant-one condition determines the second column modulo this vector and the interval $(2-a,2]$ fixes its representative. Each crossing corresponds to a primitive vector becoming horizontal. On the band $\Sigma_A$ defined by $1\le a\le2$, the first occupied support thus selects an edge of step $a$ or a singleton of zero reward.
+
+The fiber is written as $B(a,b)(\Z^2+z)$, $z=(z_1,z_2)\in[0,1)^2$. Under the affine flow the return times are those of the linear shear. By [AC, Thms. 1.1–1.2], at threshold 1 the roof is $1/(ab)$ and normalized section measure is $2\,da\,db$. Conjugation by $\diag(2,1/2)$ doubles both parameters and divides time by four. At threshold 2 the roof is still $1/(ab)\ge1/4$ and the measure is $da\,db/2$. The mean roof is
+\[
+ \frac12\int_0^2\frac1a\log\frac2{2-a}\dd a
+ =\frac12\sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}{12}.
+\]
+The flow transports the uniform fiber probabilities. By suspension the Haar flux is therefore $(6/\pi^2)\,da\,db\,dz$.
+
+\sub{From occupation times to the sum}
+Fix $0<\eta<1/4$. On flow boxes $K_s y$ based at $y\in\Sigma_A$, $0\le s<\eta$, take the function $c(y)/\eta$, zero elsewhere. Separation of returns and the choice of representatives ensure injectivity. Integrating over the period circle assigns exactly $c(y)$ to each return in the band, including boxes crossing the cut.
+
+For fixed $a$, set $\chi=\{b/a\}$, $v=z_2$, $\sigma=\{z_1+(b/a)z_2\}$. These variables have uniform product law under $db\,dz/a$ since the interval for $b$ has length $a$ and, for fixed $(b,v)$, the variable $\sigma$ is a circle translation. This recovers $\beta=a\chi$, $s=a\sigma$, $\delta=v/a$ from §10. Row 1 is always occupied since $2\sqrt{2/a}\ge a$. Only $j=0,1$ and a bounded number of integers $l$ occur. Each contact equation $a^3(\sigma+j\chi+l)^2=2(v+j)$ fixes one value of $v$. Fubini’s theorem shows that these contacts are negligible, as are chart seams and box boundaries. The reward is bounded since $d\le2$ and $|x_i|\le2$. Weak convergence from §8 applies to this test, continuous almost everywhere for $m$. In particular, writing $y_j$ for the base points of the returns in the band,\[
+ \frac1T\sum_j c(y_j)\longrightarrow\frac6{\pi^2}\int_1^2\int_{2-a}^2\int_{\T^2}c(a,b,z)\dd z\dd b\dd a.
+\]
+
+\sect{12}{Scope and checks on the limits}
+\sub{Theorem B · Two averages and two scales}
+Put $I_A=\int_1^2 aG(a)\dd a$. Integrating the test of §11 against the flux and repeating the construction for the constant function one gives, for $R\in4\mathbb N_{>0}$, $T=(R/2)^{2/3}$,
+\[
+ \frac1T\sum_{\substack{0\le t_e<T\\1\le a_e\le2}} c_e\longrightarrow
+ \frac6{\pi^2}I_A,\qquad
+ \frac{\mathcal N_A}T\longrightarrow\frac6{\pi^2}\int_1^2 a\dd a=\frac9{\pi^2}.
+\]
+Here $\mathcal N_A$ counts all selected returns, including singletons. The average per return thus tends to $2I_A/3$. By (16) and (18), the time contribution of steps outside the band tends to $\cv-(6/\pi^2)I_A$. Both omitted parts are strictly positive.
+
+Indeed, for $a=1/2$, $s=1/4$, $\delta=1/5$, the first row has extremes $\pm1/4$, giving $c=43/480$. For $a=5/2$, $s=5/4$, $\delta=39/100$, $\beta=0$, row 0 is empty and row 1 has extremes $\pm5/4$ at depth $79/100$. Formula (15) is strictly positive. These strict inequalities persist on open sets of parameters of positive measure.
+
+Combining (1) and (16) gives, on this subsequence and uniformly in $U,\xi$,
+\[
+ \boxed{\ \Delta_R(U,\xi)=R^{-1/3}I_{4/3}(K)
+ \left(\frac1T\sum_{0\le t_e<T}c_e\right)+o_K(R^{-1/3}).\ }\tag{19}
+\]
+This compares two normalized terms with the same limit. The local equality (15) concerns the parabolic chain. Equation (19) gives no correspondence between the edges of the two hulls.
+
+\sub{Disk check · Why one normal is insufficient}
+For the unit disk, take $U=I$ and $\xi=(\{R-\eta\},0)$ with $0<\eta<1$ fixed. The rightmost column is at $R-\eta$. Every admissible point $(R-d,y)$ satisfies $d\ge\eta$ and $|y|\le\sqrt{2Rd}$. For $|\phi|\le\sqrt{\eta}/(4\sqrt{2R})$ and sufficiently large $R$,
+\[
+ R-(R-d)\cos\phi-y\sin\phi
+ \ge d\cos\phi-\sqrt{2Rd}\,|\phi|\ge\eta/2 .
+\]
+On this arc of length comparable to $R^{-1/2}$, $g_R$ is also bounded above by $\sqrt2$. Its contribution to $R^{1/3}\Delta_R$ is of order $R^{-1/6}$. For $z=(\eta/4)R^{1/3}$ the arc attains the order $z^{-3/2}$ of (11). It gives no lower bound on the total perimeter error.
+
+More generally, on any angular set $E$ of length $0<\lambda\le1$, splitting the layer-cake integral at $M=\lambda^{-2/3}$ and using (11) gives
+\[
+ \int_E w_\phi Z_R(\phi)\dd\phi\ \ll_K\ M\lambda+M^{-1/2}\ \ll_K\lambda^{1/3}.
+\]
+The bound holds even if the set is chosen after observing the lattice.
+
+\sect{13}{References and scope of review}
+\sub{External results used}
+\textbf{[MS] J. Marklof and A. Strömbergsson.} \emph{The distribution of free path lengths in the periodic Lorentz gas and related lattice point problems}. Annals of Mathematics, 172 (2010), 1949–2033. Numbering below follows preprint v2 of 31 March 2008. \href{https://arxiv.org/pdf/0706.4395}{Full text} \quad \href{https://doi.org/10.4007/annals.2010.172.1949}{Published version}.
+
+{\small
+\textbf{§3.} Corollaries 5.4 and 5.9, pp. 20 and 23, formula (5.38). The circle map satisfies the differential condition of 5.4. We apply the linear statement 5.9.\par
+\textbf{§8.} Theorem 5.8, p. 23, formula (5.37), for a uniform shear parameter on $[-1,0]$.\par
+\textbf{§10.} Lemma 7.4, p. 31, formula (7.17). Taking the stabilizer quotient gives a shear factor of mass one.\par}
+\textbf{[R] S. Mozes and N. Shah.} \emph{On the space of ergodic invariant measures of unipotent flows}. Ergodic Theory and Dynamical Systems, 15 (1995), 149–159. Section 5 uses M. Ratner’s classification as recalled in §2, pp. 2–3 of the \href{https://people.math.osu.edu/shah.595/limitmeasures.pdf}{authors’ text}. We invoke the original result as an external theorem, M. Ratner, \href{https://annals.math.princeton.edu/1991/134-3/p02}{\emph{On Raghunathan’s measure conjecture}}, Annals of Mathematics, 134 (1991), 545–607.
+
+\textbf{[E] \emph{Notes on Ratner’s Theorems}.} Proposition 2 and Theorem 4, pp. 1–2, \href{https://lesesvre.perso.math.cnrs.fr/einsiedler-11.pdf}{proof via the Mautner phenomenon}. Section 5 gives a proof in the quotient convention used here.
+
+\textbf{[AC] J. S. Athreya and Y. Cheung.} \emph{A Poincaré section for the horocycle flow on the space of lattices}. \href{https://arxiv.org/pdf/1206.6597}{arXiv:1206.6597v2}, Theorems 1.1–1.2 on the section, roof and invariant measure. Suspension gives the flux in §11.
+
+\sub{Background and review status}
+For the model with random rotation and translation see B. H. Ngoc and M. Reitzner, \href{https://arxiv.org/abs/2003.06864}{\emph{Expected mean width of the randomized integer convex hull}}. The fixed-lattice argument here relies on the joint law in §§3–5 and the deterministic bound in §7.
+
+The parabolic conventions come from the Dynagénèse dictionary of 6 October 2026 and RS02 v0.1. The manuscript on the randomized deficit v0.3 of 8 October supplies the tangent disk, transport and row arguments reproduced here. The proof includes the necessary steps from Appendix A of 5 December.
+
+\lead{Version 0.2.} The text incorporates the reports by Claude on H3 v0.1 (§8, A1–A9) and Codex on H3 v0.1 (§11) and their assessment of 7 December. The AI-assisted reviews concerned v0.1. This version is offered for human review. It claims no priority, certified decimal value, next term or transfer of arithmetic fluctuations. The proof is independent of the Riemann hypothesis.
+\label{fin}
+\end{document}
